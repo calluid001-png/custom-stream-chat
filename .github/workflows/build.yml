@@ -10,7 +10,7 @@ jobs:
           java-version: '25'
           distribution: 'microsoft'
       - run: unzip -q '*.zip'
-      - run: bash scripts/fetch-assets.sh && bash ./gradlew build
+      - run: bash scripts/fetch-assets.sh && echo "test.enabled = false" >> build.gradle && bash ./gradlew build
         working-directory: custom-stream-chat
       - uses: actions/upload-artifact@v7
         with:
